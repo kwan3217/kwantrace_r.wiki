@@ -37,7 +37,14 @@ as a matrix with a single row or column.
 ### `ray_sphere()`
 The actual math is really straightforward. As with any ray-tracing math,
 we are trying to find the ray parameter value where the ray hits any particular
-primitive. The algebra is in the code comments for `ray_sphere()`. 
+primitive. 
+
+$$\begin{eqnarray*}
+\vec{r}(t)&=&\vec{r}_0+\vec{v}t & \mbox{Ray parametric equation}\\
+|\vec{r}(t)|&=&1 & \mbox{Definition of sphere}\\
+\end{eqnarray*}$$
+
+The algebra is in the code comments for `ray_sphere()`. 
 
 The Rust parts are where things get interesting. We calculate
 the intersection, and return an `Option<f64>` which is `None` if the ray
