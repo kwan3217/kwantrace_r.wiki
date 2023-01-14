@@ -39,10 +39,8 @@ The actual math is really straightforward. As with any ray-tracing math,
 we are trying to find the ray parameter value where the ray hits any particular
 primitive. 
 
-$$\begin{eqnarray*}
-\vec{r}(t)&=&\vec{r}_0+\vec{v}t & \mbox{Ray parametric equation}\\
-|\vec{r}(t)|&=&1 & \mbox{Definition of sphere}\\
-\end{eqnarray*}$$
+* $\vec{r}(t)=\vec{r}_0+\vec{v}t$ Ray parametric equation
+* $\left|\vec{r}(t)\right|=1$ Definition of sphere
 
 The algebra is in the code comments for `ray_sphere()`. 
 
@@ -87,5 +85,12 @@ methods to write the array out one pixel at a time.
 We need to impose some structure on this, if we are going to have
 more than a couple of primitives. Eventually there is going to have
 to be some code and data describing each kind of primitive, and a
-way to check the ray intersection against a bunch of different 
+way to check the ray intersection against a bunch of different primitives.
+
+To gain experience with doing structs and traits, I will implement the Ray
+type as a struct, implement vectors myself, and add a Position and Direction trait.
+I am doing this because it will be simpler than doing different primitives
+as structs and traits.
+
+See you in [[Phase 2]]!
 
