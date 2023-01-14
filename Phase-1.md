@@ -1,5 +1,3 @@
-# Phase 1
-
 Since we are learning Rust, we will use the most basic data types to begin
 with, lots of bare functions, and in general simple stuff. We will not be
 implementing a full ray-tracer in phase 1. To begin with, we will however
