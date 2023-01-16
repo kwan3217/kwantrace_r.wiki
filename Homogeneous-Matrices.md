@@ -9,6 +9,9 @@ m_{xx} & m_{xy} & m_{xz} & t_x \\
 
 We wish to check whether certain properties of homogeneous matrices keep the homogeneous property.
 
+## Multiplication operation count
+We say that matrix multiplication is an $O(n^3)$ operation. What is the exact number of multiplications and additions required? Each cell of the result of an $(m\times n)$ by $(n\times p)$ multiplication is the dot product of two $n$-element vectors, which takes $n$ multiplications and $n-1$ additions. Since there are $mp$ cells in the final result, there are $mnp$ multiplications and $m(n-1)p$ additions in a full matrix multiplication. For a 4x4 matrix, this is 64 multiplies and 48 adds. Maybe we can use the properties of homogeneous matrices to do better?
+
 ## Blocking
 We will break the matrix up into blocks, to see if we can get the [block operations](https://en.wikipedia.org/wiki/Block_matrix) to work.
 
