@@ -105,6 +105,53 @@ $$
   \end{bmatrix}$$
 
 This might not look too promising to begin with, but a couple of things are true:
- * $\left[\mathbf{A}\right] is the upper corner, and is silently expected to be invertible. Weird things like scaling by zero would result in a singular matrix, but if you do that, you deserve what you get.
- * $\left[\mathbf{D}\right]=\left[\mathbf{1}_{1\times 1}\right] for us, so it is trivially invertible.
+ * $\left[\mathbf{A}\right]$ is the upper corner, and is silently expected to be invertible. Weird things like scaling by zero would result in a singular matrix, but if you do that, you deserve what you get.
+ * $\left[\mathbf{D}\right]=\left[\mathbf{1}_{1\times 1}\right]$ for us, so it is trivially invertible.
  * $\left[\mathbf{C}\right]=\vec{0}^T_{1\times 3}$ so any terms where this appears automatically go to zero (presuming the vector is compatible).
+
+So, we are left with:
+
+$$
+\begin{eqnarray*}
+  \begin{bmatrix}
+    \mathbf{A}_{3\times 3} & \mathbf{B}_{3\times 1} \\
+    \mathbf{C}_{1\times 3} & \mathbf{D}_{1\times 1}
+  \end{bmatrix}^{-1} &=& \begin{bmatrix}
+    \left(\mathbf{A}_{3\times 3} - \mathbf{B}_{3\times 1} \mathbf{D}^{-1} \mathbf{C}_{1\times 3}\right)^{-1} & \mathbf{0} \\
+    \mathbf{0} & \left(\mathbf{D}_{1\times 1} - \mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} \mathbf{B}_{3\times 1}\right)^{-1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B}_{3\times 1} \mathbf{D}_{1\times 1}^{-1} \\
+    -\mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} &                  \mathbf{I}
+  \end{bmatrix}\end{eqnarray*}$$
+
+All of the compatibility checks out, so we won't include them from now on. So, substitute in $\mathbf{D}^{-1}=\mathbf{1}$ and $\mathbf{C}=\vec{0}^T$, let's see what else shakes out.
+
+$$
+\begin{eqnarray*}
+  \begin{bmatrix}
+    \mathbf{A} & \mathbf{B} \\
+    \mathbf{0} & \mathbf{1}
+  \end{bmatrix}^{-1} &=& \begin{bmatrix}
+    \left(\mathbf{A} - \mathbf{B} \mathbf{1} \mathbf{0}\right)^{-1} & \mathbf{0} \\
+    \mathbf{0} & \left(\mathbf{1} - \mathbf{0}\mathbf{A}^{-1} \mathbf{B}\right)^{-1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B} \mathbf{1}^{-1} \\
+    -\mathbf{0} \mathbf{A}^{-1} &                  \mathbf{I}
+  \end{bmatrix}\\
+&=& \begin{bmatrix}
+    \left(\mathbf{A}\right)^{-1} & \mathbf{0} \\
+    \mathbf{0} & \left(\mathbf{1} \right)^{-1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{I}
+  \end{bmatrix}\\
+&=& \begin{bmatrix}
+    \mathbf{A}^{-1} & \mathbf{0} \\
+    \mathbf{0} & \mathbf{1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{I}
+  \end{bmatrix}\\
+\end{eqnarray*}$$
+
+See, I knew it would simplify a lot. Now we have to do the block matrix mulitplication:
