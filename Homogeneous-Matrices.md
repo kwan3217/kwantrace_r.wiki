@@ -155,3 +155,28 @@ $$
 \end{eqnarray*}$$
 
 See, I knew it would simplify a lot. Now we have to do the block matrix mulitplication:
+
+$$
+\begin{eqnarray*}
+  \begin{bmatrix}
+    \mathbf{A} & \mathbf{B} \\
+    \mathbf{0} & \mathbf{1}
+  \end{bmatrix}^{-1} 
+&=& \begin{bmatrix}
+    \mathbf{A}^{-1} & \mathbf{0} \\
+    \mathbf{0} & \mathbf{1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{I}
+  \end{bmatrix}\\
+&=&\begin{bmatrix}
+\mathbf{A}^{-1}\mathbf{I}+\mathbf{0}\mathbf{0} & -\mathbf{A}^{-1}\mathbf{B}+\mathbf{0}\mathbf{I} \\
+\mathbf{0}\mathbf{I}+\mathbf{1}\mathbf{0} &     -\mathbf{0}\mathbf{B}+\mathbf{1}\mathbf{I}
+\end{bmatrix}\\
+&=&\begin{bmatrix}
+\mathbf{A}^{-1} & -\mathbf{A}^{-1}\mathbf{B} \\
+\mathbf{0} &     \mathbf{1}
+\end{bmatrix}\\
+\end{eqnarray*}$$
+
+
