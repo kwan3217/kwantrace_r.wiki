@@ -84,3 +84,7 @@ $$
 
 so it checks out. The fact that the product is decomposed this way may help, since matrix multiplication is an $O(n^3)$ problem, we like to keep $n$ as small as possible. The upper corner is just the product of the two upper corners, and the translation vector is the translation vector of the right side transformed by the upper corner of the left, then with the translation vector of the left added on. We think about it like the right translation vector skewed by the left matrix into left space, then added to the existing left vector which is already in left space.
 
+### Operation count
+Remember that we are comparing against a 4x4 matrix multiply, with its 64 multiplies and 48 adds. All previous implementations I have done, have used the full 4x4 multiply, so this is in fact the proper compare point.
+
+Doing the operation in this decomposed way, we have a 3x3x3 multiply to get the new upper corner, then a 3x3x1 multiply and a vector add to get the new translation. The 3x3x3 takes 27 multiplies and 18 adds, the 3x3x1 multiply takes 9 multiplies and 6 adds, and the vector add takes 3 more adds, for a total of 36 multiplies and 27 adds.
