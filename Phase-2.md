@@ -1,7 +1,7 @@
 ## Vectors
 In [[Phase 1|phase 1]], we used `ndarray` as our linear algebra library. In this phase, we are going to implement vectors ourselves -- not because we think we can do better, but because we want to understand struct and traits.
 
-## Position and Direction
+### Position and Direction
 Looking ahead, we are often going to be using 4x4 matrices for transformation, and [homogeneous coordinates](https://en.wikipedia.org/wiki/Homogeneous_coordinates) to allow translation to be performed exactly as all
 other transformations.
 
