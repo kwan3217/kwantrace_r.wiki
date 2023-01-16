@@ -19,6 +19,14 @@ $$\begin{bmatrix}
 \vec{0}^T_{1\times 3} & \left[ \mathbf{1} \right]_{1\times 1} \\
 \end{bmatrix}$$
 
+We will have to check compatibility of all the formulas we use. The notation helps this -- if we have two matrices $\left[\mathbf{A}\right]_{m \times n}$ and $\left[\mathbf{B}\right]_{n \times p}$, they are compatible under multiplication and the product is: 
+
+$$\left[\mathbf{C}\right]_{m\times p}=\left[\mathbf{A}\right]_{m \times n}\left[\mathbf{B}\right]_{n \times p}$$
+
+We visually verify compatibility by noting that the inner sizes (right size on left matrix and left side on right matrix) are equal.
+
+## Product of homogeneous matrices
+
 We basically do this as a matrix multiplication by block, where each cell of the result is the (dot product) of the block row of the left side and the block column of the right. The blocks have to be compatible with multiplication and addition. We'll just do this exhaustively. We call the left matrix:
 
 $$
