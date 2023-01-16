@@ -1,0 +1,75 @@
+A homogeneous matrix is one of the form:
+
+$$\begin{bmatrix}
+m_{xx} & m_{xy} & m_{xz} & t_x \\
+m_{xx} & m_{xy} & m_{xz} & t_x \\
+m_{xx} & m_{xy} & m_{xz} & t_x \\
+    0  &    0   &    0   &  1  \\
+\end{bmatrix}$$
+
+We wish to check whether certain properties of homogeneous matrices keep the homogeneous property.
+
+## Blocking
+We will break the matrix up into blocks, to see if we can get the [block operations](https://en.wikipedia.org/wiki/Block_matrix) to work.
+
+The obvious blocking is:
+
+$$\begin{bmatrix}
+\left[\mathbf{M}\right]_{3\times 3} & \vec{t}_{3\times 1} \\
+\vec{0}^T_{1\times 3} & \left[ \mathbf{1} \right]_{1\times 1} \\
+\end{bmatrix}$$
+
+We basically do this as a matrix multiplication by block, where each cell of the result is the (dot product) of the block row of the left side and the block column of the right. The blocks have to be compatible with multiplication and addition. We'll just do this exhaustively. We call the left matrix:
+
+$$
+\left[\mathbf{A}\right]=\begin{bmatrix}
+\left[\mathbf{M}_a\right] & \vec{t}_a \\
+\vec{0}^T_{1\times 3} & \left[ \mathbf{1} \right]_{1\times 1} \\
+\end{bmatrix}$$
+
+And correspondingly the right matrix is:
+
+$$
+\left[\mathbf{B}\right]=\begin{bmatrix}
+\left[\mathbf{M}_b\right] & \vec{t}_b \\
+\vec{0}^T_{1\times 3} & \left[ \mathbf{1} \right]_{1\times 1} \\
+\end{bmatrix}$$
+
+The product is then:
+
+$$
+\left[\mathbf{C}\right]=\begin{bmatrix}
+\left[\mathbf{M}_c\right] & \vec{t}_c \\
+\vec{z}^T_c & w_c \\
+\end{bmatrix}
+$$
+
+and if the matrix is still homogeneous, then $\vec{z}_c=\vec{0}$ and $w_c=1$. We have:
+
+$$
+\begin{eqnarray*}
+\left[\mathbf{M}\right]_c&=&\left[\mathbf{M}_a\right]_{3\times 3}\left[\mathbf{M}_b\right]_{3\times 3}+(\vec{t}_a)_{3\times 1}(\vec{0}^T)_{1\times 3} \\
+ &=&\left[\mathbf{M}_a\right]_{3\times 3}\left[\mathbf{M}_b\right]_{3\times 3}+\left[\mathbf{0}\right]_{3\times 3}\\
+ &=&\left[\mathbf{M}_a\right]_{3\times 3}\left[\mathbf{M}_b\right]_{3\times 3}\\
+\end{eqnarray*}$$
+
+$$
+\begin{eqnarray*}
+(\vec{t}_c)_{3\times 1}&=&\left[\mathbf{M}_a\right]_{3\times 3}(\vec{t}_b)_{3\times 1}+(\vec{t}_a)_{3\times 1}\left[\mathbf{1}\right]_{1\times 1} \\
+                       &=&\left[\mathbf{M}_a\right]_{3\times 3}(\vec{t}_b)_{3\times 1}+(\vec{t}_a)_{3\times 1} \\
+\end{eqnarray*}$$
+
+$$
+\begin{eqnarray*}
+(\vec{z}^T_c)_{1\times 3}&=&(\vec{0}^T)_{1\times 3}\left[\mathbf{M}_b\right]_{3\times 3}+\left[\mathbf{1}\right]_{1\times 1}(\vec{0}^T)_{1\times 3}\\
+ &=&(\vec{0}^T)_{1\times 3}\\
+\end{eqnarray*}$$
+
+$$
+\begin{eqnarray*}
+\left[\mathbf{w}_c\right]_{1\times 1}=w_c&=&(\vec{0}^T)_{1\times 3}(\vec{t}_b)_{3\times 3}+\left[\mathbf{1}\right]_{1\times 1}\left[\mathbf{1}\right]_{1\times 1}\\
+ &=&\left[\mathbf{1}\right]_{1\times 1}\\
+\end{eqnarray*}$$
+
+so it checks out.
+
