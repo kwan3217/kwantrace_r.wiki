@@ -7,6 +7,8 @@ m_{xx} & m_{xy} & m_{xz} & t_x \\
     0  &    0   &    0   &  1  \\
 \end{bmatrix}$$
 
+We refer to the upper-left 3x3 block of this matrix (`m__`) as the upper corner, and the upper-right column vector (`t_`) as the translate.
+
 We wish to check whether certain properties of homogeneous matrices keep the homogeneous property.
 
 ## Multiplication operation count
