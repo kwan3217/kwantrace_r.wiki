@@ -79,5 +79,5 @@ $$
  &=&\left[\mathbf{1}\right]_{1\times 1}\\
 \end{eqnarray*}$$
 
-so it checks out.
+so it checks out. The fact that the product is decomposed this way may help, since matrix multiplication is an $O(n^3)$ problem, we like to keep $n$ as small as possible. The upper corner is just the product of the two upper corners, and the translation vector is the translation vector of the right side transformed by the upper corner of the left, then with the translation vector of the left added on. We think about it like the right translation vector skewed by the left matrix into left space, then added to the existing left vector which is already in left space.
 
