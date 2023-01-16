@@ -18,7 +18,7 @@ We will break the matrix up into blocks, to see if we can get the [block operati
 The obvious blocking is:
 
 $$\begin{bmatrix}
-\left[\mathbf{M}\right]_{3\times 3} & \vec{t}_{3\times 1} \\
+\left[{M}\right]_{3\times 3} & \vec{t}_{3\times 1} \\
 \vec{0}^T_{1\times 3} & \left[ \mathbf{1} \right]_{1\times 1} \\
 \end{bmatrix}$$
 
@@ -88,3 +88,23 @@ so it checks out. The fact that the product is decomposed this way may help, sin
 Remember that we are comparing against a 4x4 matrix multiply, with its 64 multiplies and 48 adds. All previous implementations I have done, have used the full 4x4 multiply, so this is in fact the proper compare point.
 
 Doing the operation in this decomposed way, we have a 3x3x3 multiply to get the new upper corner, then a 3x3x1 multiply and a vector add to get the new translation. The 3x3x3 takes 27 multiplies and 18 adds, the 3x3x1 multiply takes 9 multiplies and 6 adds, and the vector add takes 3 more adds, for a total of 36 multiplies and 27 adds.
+
+## Inverse of homogeneous matrix
+Hold on tight -- if a matrix can be blocked such that both the upper corner $\mathbf{A}$ and lower corner $\mathbf{D}$ are invertible, then the inverse can be expressed as :
+
+$$
+  \begin{bmatrix}
+    \mathbf{A} & \mathbf{B} \\
+    \mathbf{C} & \mathbf{D}
+  \end{bmatrix}^{-1} = \begin{bmatrix}
+    \left(\mathbf{A} - \mathbf{B} \mathbf{D}^{-1} \mathbf{C}\right)^{-1} & \mathbf{0} \\
+    \mathbf{0} & \left(\mathbf{D} - \mathbf{C} \mathbf{A}^{-1} \mathbf{B}\right)^{-1}
+  \end{bmatrix} \begin{bmatrix}
+                     \mathbf{I} & -\mathbf{B} \mathbf{D}^{-1} \\
+    -\mathbf{C} \mathbf{A}^{-1} &                  \mathbf{I}
+  \end{bmatrix}$$
+
+This might not look too promising to begin with, but a couple of things are true:
+ * $\left[\mathbf{A}\right] is the upper corner, and is silently expected to be invertible. Weird things like scaling by zero would result in a singular matrix, but if you do that, you deserve what you get.
+ * $\left[\mathbf{D}\right]=\left[\mathbf{1}_{1\times 1}\right] for us, so it is trivially invertible.
+ * $\left[\mathbf{C}\right]=\vec{0}^T_{1\times 3}$ so any terms where this appears automatically go to zero (presuming the vector is compatible).
