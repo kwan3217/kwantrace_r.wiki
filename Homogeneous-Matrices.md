@@ -179,4 +179,6 @@ $$
 \end{bmatrix}\\
 \end{eqnarray*}$$
 
+So the inverse of a homogeneous matrix has as its upper corner the inverse of the upper corner of the original, and as its translate, the negative of the translate of the old matrix, transformed by the inverse of the upper corner. There is a relatively efficient explicit [formula for the inverse](https://en.wikipedia.org/wiki/Invertible_matrix#Inversion_of_3_%C3%97_3_matrices) of a 3x3 matrix. Between that and this formula, we can invert a homogeneous matrix.
+
 
