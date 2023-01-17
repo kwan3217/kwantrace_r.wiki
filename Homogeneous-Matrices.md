@@ -102,8 +102,8 @@ $$
     \left(\mathbf{A} - \mathbf{B} \mathbf{D}^{-1} \mathbf{C}\right)^{-1} & \mathbf{0} \\
     \mathbf{0} & \left(\mathbf{D} - \mathbf{C} \mathbf{A}^{-1} \mathbf{B}\right)^{-1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B} \mathbf{D}^{-1} \\
-    -\mathbf{C} \mathbf{A}^{-1} &                  \mathbf{I}
+                     \mathbf{1} & -\mathbf{B} \mathbf{D}^{-1} \\
+    -\mathbf{C} \mathbf{A}^{-1} &                  \mathbf{1}
   \end{bmatrix}$$
 
 This might not look too promising to begin with, but a couple of things are true:
@@ -119,11 +119,11 @@ $$
     \mathbf{A}_{3\times 3} & \mathbf{B}_{3\times 1} \\
     \mathbf{C}_{1\times 3} & \mathbf{D}_{1\times 1}
   \end{bmatrix}^{-1} &=& \begin{bmatrix}
-    \left(\mathbf{A}_{3\times 3} - \mathbf{B}_{3\times 1} \mathbf{D}^{-1} \mathbf{C}_{1\times 3}\right)^{-1} & \mathbf{0} \\
-    \mathbf{0} & \left(\mathbf{D}_{1\times 1} - \mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} \mathbf{B}_{3\times 1}\right)^{-1}
+    \left(\mathbf{A}_{3\times 3} - \mathbf{B}_{3\times 1} \mathbf{D}_{1\times 1}^{-1} \mathbf{C}_{1\times 3}\right)^{-1} & \mathbf{0}_{3\times 1} \\
+    \mathbf{0}_{1\times 3} & \left(\mathbf{D}_{1\times 1} - \mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} \mathbf{B}_{3\times 1}\right)^{-1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B}_{3\times 1} \mathbf{D}_{1\times 1}^{-1} \\
-    -\mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} &                  \mathbf{I}
+                     \mathbf{1}_{3\times 3} & -\mathbf{B}_{3\times 1} \mathbf{D}_{1\times 1}^{-1} \\
+    -\mathbf{C}_{1\times 3} \mathbf{A}_{3\times 3}^{-1} &                  \mathbf{1}_{1\times 1}
   \end{bmatrix}\end{eqnarray*}$$
 
 All of the compatibility checks out, so we won't include them from now on. So, substitute in $\mathbf{D}^{-1}=\mathbf{1}$ and $\mathbf{C}=\vec{0}^T$, let's see what else shakes out.
@@ -134,25 +134,25 @@ $$
     \mathbf{A} & \mathbf{B} \\
     \mathbf{0} & \mathbf{1}
   \end{bmatrix}^{-1} &=& \begin{bmatrix}
-    \left(\mathbf{A} - \mathbf{B} \mathbf{1} \mathbf{0}\right)^{-1} & \mathbf{0} \\
+    \left(\mathbf{A} - \mathbf{B}(\mathbf{1})\mathbf{0}\right)^{-1} & \mathbf{0} \\
     \mathbf{0} & \left(\mathbf{1} - \mathbf{0}\mathbf{A}^{-1} \mathbf{B}\right)^{-1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B} \mathbf{1}^{-1} \\
-    -\mathbf{0} \mathbf{A}^{-1} &                  \mathbf{I}
+                     \mathbf{1} & -\mathbf{B} \mathbf{1}^{-1} \\
+    -\mathbf{0} \mathbf{A}^{-1} &                  \mathbf{1}
   \end{bmatrix}\\
 &=& \begin{bmatrix}
     \left(\mathbf{A}\right)^{-1} & \mathbf{0} \\
     \mathbf{0} & \left(\mathbf{1} \right)^{-1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B} \\
-    \mathbf{0}  &                  \mathbf{I}
+                     \mathbf{1} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{1}
   \end{bmatrix}\\
 &=& \begin{bmatrix}
     \mathbf{A}^{-1} & \mathbf{0} \\
     \mathbf{0} & \mathbf{1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B} \\
-    \mathbf{0}  &                  \mathbf{I}
+                     \mathbf{1} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{1}
   \end{bmatrix}\\
 \end{eqnarray*}$$
 
@@ -168,12 +168,12 @@ $$
     \mathbf{A}^{-1} & \mathbf{0} \\
     \mathbf{0} & \mathbf{1}
   \end{bmatrix} \begin{bmatrix}
-                     \mathbf{I} & -\mathbf{B} \\
-    \mathbf{0}  &                  \mathbf{I}
+                     \mathbf{1} & -\mathbf{B} \\
+    \mathbf{0}  &                  \mathbf{1}
   \end{bmatrix}\\
 &=&\begin{bmatrix}
-\mathbf{A}^{-1}\mathbf{I}+\mathbf{0}\mathbf{0} & -\mathbf{A}^{-1}\mathbf{B}+\mathbf{0}\mathbf{I} \\
-\mathbf{0}\mathbf{I}+\mathbf{1}\mathbf{0} &     -\mathbf{0}\mathbf{B}+\mathbf{1}\mathbf{I}
+\mathbf{A}^{-1}\mathbf{I}+\mathbf{0}(\mathbf{0}) & -\mathbf{A}^{-1}\mathbf{B}+\mathbf{0}(\mathbf{1}) \\
+\mathbf{0}(\mathbf{1})+\mathbf{1}(\mathbf{0}) &     -\mathbf{0}\mathbf{B}+\mathbf{1}(\mathbf{1})
 \end{bmatrix}\\
 &=&\begin{bmatrix}
 \mathbf{A}^{-1} & -\mathbf{A}^{-1}\mathbf{B} \\
