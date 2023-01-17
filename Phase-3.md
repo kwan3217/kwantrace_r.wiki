@@ -35,4 +35,4 @@ We will add the following traits and structs soon:
  
 It seems like it makes sense for Vector, Position, Direction, Matrix3x3, HMatrix to be in a module together.
 
-Eventually, all of this stuff will be in a library crate, and each scene will be a binary that uses this library.
+Eventually, all of this stuff will be in a library crate, and each scene will be a binary that uses this library. For now, it's still one kwantrace_r crate, with one binary and no libraries.
