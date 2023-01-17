@@ -19,7 +19,7 @@ I have re-ordered these from small to large. As of phase 2, I have the following
   * RotateX
   * RotateY
   * RotateZ
-  * Vec<Box<dyn Transform>> -- attach the Transform trait to a pre-existing struct
+  * Vec<Box\<dyn Transform>> -- attach the Transform trait to a pre-existing struct
 
 We will add the following traits and structs soon:
 
@@ -34,3 +34,5 @@ We will add the following traits and structs soon:
 * Scene - contains a list of Render objects, a list of lights, a camera
  
 It seems like it makes sense for Vector, Position, Direction, Matrix3x3, HMatrix to be in a module together.
+
+Eventually, all of this stuff will be in a library crate, and each scene will be a binary that uses this library.
